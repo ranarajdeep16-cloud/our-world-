@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>This is for you ❤️</title>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #000;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* SECTIONS */
+section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+/* BUTTONS */
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  background: #ff375f;
+  color: white;
+  cursor: pointer;
+}
+
+/* NO BUTTON MOVE */
+#no {
+  position: relative;
+}
+
+/* HEART ANIMATION */
+.heart {
+  position: fixed;
+  animation: float 4s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* HIDE */
+.hidden { display: none; }
+
+/* NEXT BUTTON */
+.next {
+  position: absolute;
+  bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<section id="lock">
+  <h2>Enter Password 🔐💖</h2>
+  <input type="password" id="pass" style="padding:10px;border-radius:20px;">
+  <button onclick="unlock()">Unlock 💌</button>
+</section>
+
+<!-- INTRO -->
+<section id="intro" class="hidden">
+  <h1>This is for you my love 💓💋</h1>
+  <h2>Do you love me? 🥺</h2>
+
+  <button onclick="yes()">Yes 💖</button>
+  <button id="no" onclick="moveNo()">No 😢</button>
+</section>
+
+<!-- LOVE RESPONSE -->
+<section id="love" class="hidden">
+  <h1>I LOVEEEEEEEEEE YOUUUUUUUU MORE BABY 😽💓💋</h1>
+</section>
+
+<!-- STORY -->
+<section id="story" class="hidden">
+  <h2>How We Met 💫</h2>
+  <p>
+  The day you came into my life, everything changed.  
+  I didn’t realize it at first… but slowly you became my favorite notification,  
+  my favorite thought, my favorite feeling.  
+
+  What I love about you the most is not just your smile 😊  
+  but the way you make my world feel calm, safe, and beautiful.  
+  You are not just someone I love… you are someone I feel deeply. 💖  
+  </p>
+
+  <button class="next" onclick="next('dream')">Next ➡️</button>
+</section>
+
+<!-- DREAM -->
+<section id="dream" class="hidden">
+  <h2>Your Dreams 🌸</h2>
+  <p>
+  I love the way you dream, the way you imagine your future ✨  
+  Your favorite things, your small habits, everything about you  
+  feels like a story I never want to stop reading.  
+
+  I want to be there in your dreams, in your goals,  
+  in every little moment of your life 💞  
+  </p>
+
+  <button class="next" onclick="next('fav')">Next ➡️</button>
+</section>
+
+<!-- FAVORITES -->
+<section id="fav" class="hidden">
+  <h2>Your Favorites 🎶🎬</h2>
+  <p>
+  🎵 Your favorite songs – (add here)  
+  🎬 Your favorite movies – (add here)  
+  🍫 Your favorite things – (add here)  
+
+  Everything you love becomes special to me 💓  
+  </p>
+
+  <button class="next" onclick="next('chat')">Next ➡️</button>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="hidden">
+  <h2>Our Chats 💬</h2>
+  <p>Add your chat screenshots here 📸</p>
+
+  <button class="next" onclick="next('memory')">Next ➡️</button>
+</section>
+
+<!-- MEMORIES -->
+<section id="memory" class="hidden">
+  <h2>Our Memories 📸🎥</h2>
+  <p>Add photos & videos here 💖</p>
+
+  <h1>I Love You Forever ♾️💋</h1>
+</section>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="your-song.mp3">
+</audio>
+
+<script>
+function unlock() {
+  if(document.getElementById("pass").value === "143") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("intro").classList.remove("hidden");
+    document.getElementById("music").play();
+  } else {
+    alert("Wrong password 😢");
+  }
+}
+
+/* NO BUTTON MOVE */
+function moveNo() {
+  let btn = document.getElementById("no");
+  btn.style.top = Math.random()*200 + "px";
+  btn.style.left = Math.random()*200 + "px";
+}
+
+/* YES CLICK */
+function yes() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("love").classList.remove("hidden");
+
+  hearts();
+
+  setTimeout(() => {
+    document.getElementById("love").classList.add("hidden");
+    document.getElementById("story").classList.remove("hidden");
+  }, 3000);
+}
+
+/* NEXT */
+function next(id) {
+  let sections = document.querySelectorAll("section");
+  sections.forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+/* HEARTS */
+function hearts() {
+  const emojis = ["💓","💖","💘","💞","💋"];
+  setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (15 + Math.random()*20) + "px";
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 4000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>
